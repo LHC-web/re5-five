@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>长江大学宿舍大全</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family: "Microsoft Yahei",sans-serif;}
+        body{background:#f5f7fa;padding:15px;max-width:700px;margin:0 auto;}
+        .title{
+            text-align:center;font-size:24px;
+            color:#2c5282;margin-bottom:20px;
+            font-weight:bold;
+        }
+        .tree-item{
+            background:#fff;margin-bottom:8px;border-radius:8px;
+            overflow:hidden;border:1px solid #e2e8f0;
+        }
+        .parent{
+            padding:14px 16px;
+            font-size:18px;cursor:pointer;
+            display:flex;justify-content:space-between;
+            align-items:center;color:#2d3748;
+        }
+        .child-list{display:none;background:#fbfcfe;}
+        .child-item{
+            padding:12px 24px;cursor:pointer;
+            border-bottom:1px solid #edf2f7;color:#4a5568;
+        }
+        .child-item:hover{background:#e8f0fe;}
+        .pic-wrap{
+            padding:12px 24px;
+            background:#fff;
+            display:none;
+        }
+        .pic-wrap img{
+            width:100%;border-radius:6px;margin-bottom:10px;
+            cursor:zoom-in;
+        }
+        .desc{
+            padding:10px;background:#edf2f7;border-radius:6px;
+            line-height:1.6;color:#333;
+            margin-bottom:12px;
+        }
+
+        /* 大图弹窗 */
+        #imgModal {
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100vw;
+            height:100vh;
+            background:rgba(0,0,0,0.92);
+            z-index:9999;
+        }
+        #modalImg {
+            position:absolute;
+            top:50%;
+            left:50%;
+            max-width:90vw;
+            max-height:90vh;
+            touch-action:none;
+            user-select:none;
+        }
+        .tip-text{
+            position:fixed;
+            left:50%;
+            bottom:40px;
+            transform:translateX(-50%);
+            color:#cccccc;
+            font-size:14px;
+            pointer-events:none;
+            z-index:10000;
+        }
+    </style>
+</head>
+<body>
+    <div id="imgModal">
+        <img id="modalImg">
+        <div class="tip-text">点击空白区域关闭</div>
+    </div>
+
+    <h1 class="title">长江大学宿舍大全</h1>
+
+    <div class="tree-item">
+        <div class="parent" onclick="toggle(this)">
+            <span>🏫 东校区</span>
+            <span>▼</span>
+        </div>
+        <div class="child-list">
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building1_2')">1-2栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building3_4')">3-4栋（思源堂）</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building5_7')">5-7栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building8_9')">8-9栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building10')">10栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building18_19')">18-19栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building22')">22栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building23_24')">23-24栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building25ACDE')">25栋ACDE区</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'building25B')">25栋B区</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'hanke')">汉科学苑</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'rencai')">人才公寓</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'xinfeng')">新风学苑</div>
+                <div class="pic-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tree-item">
+        <div class="parent" onclick="toggle(this)">
+            <span>🏫 西校区</span>
+            <span>▼</span>
+        </div>
+        <div class="child-list">
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'west1_2')">1-2栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'west3')">3栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'west4_8')">4-8栋</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'hebin')">河滨公寓</div>
+                <div class="pic-wrap"></div>
+            </div>
+            <div class="child-row">
+                <div class="child-item" onclick="showLocal(this,'lirentang')">里仁堂</div>
+                <div class="pic-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+function toggle(el){
+    const child = el.nextElementSibling;
+    const arrow = el.querySelector("span:last-child");
+    if(child.style.display === "block"){
+        child.style.display = "none";
+        arrow.textContent = "▼";
+    }else{
+        child.style.display = "block";
+        arrow.textContent = "▲";
+    }
+}
+
+const dormData = {
+    building1_2: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59a7216499c.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b53f44170.jpg"
+        ],
+        text: "1-2栋（人上人）：四人间、上床下桌、空调、公共卫生间、无阳台。东区老牌宿舍，经过翻新，短板是公共卫浴，便利性较差。"
+    },
+    building3_4: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1c49095b.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59d83dd48ff.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59d83fbae02.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59d845b90c6.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59d849c9ca6.jpg"
+        ],
+        text: "3-4栋（顶级）：独特套房结构，三套寝室，每间 3 人，上床下桌、空调、公共卫生间、大阳台。东区仅有的套房格局，配套完善。"
+    },
+    building5_7: {
+        pic: ["https://aass.de5.net//i/2026/07/17/6a59b1c590983.jpg"],
+        text: "5-7栋（人上人）：四人间、上床下桌、空调、公共卫生间、无阳台。5、6 栋条件等同于 1-2 栋；7 栋配置接近 3-4 栋。"
+    },
+    building8_9: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1c6bae1d.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c86a1a8.jpg"
+        ],
+        text: "8-9栋：六人间上下铺，距离东区食堂很近。"
+    },
+    building10: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1cc184ee.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1be48f3e.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c0c0675.jpg"
+        ],
+        text: "10栋（人上人）：四人间、上床下桌、空调、独立卫生间、无阳台。东区老男生宿舍，柜子近年更新，空间偏小，在校生戏称 “石洞”。"
+    },
+    building18_19: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1c13ea92.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5776ff18.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5a9c38b7.jpg"
+        ],
+        text: "18-19栋（NPC）：四人间、上床下桌、空调、独立卫生间、无阳台。整体中规中矩，没有明显短板，也无突出优势。。"
+    },
+    building22: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b5ab6b301.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c79cf08.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5b35a9f7.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5b729ac6.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5b94061a.jpg"
+        ],
+        text: "南苑22栋（夯）：四人间，下床下桌，有空调，独卫，阳台"
+    },
+    building23_24: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b5c5aa567.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c337746.jpg"
+        ],
+        text: "23-24栋（顶级）：四人间、上床下桌、空调、独立卫生间、小阳台。东区优质宿舍，设施齐全。"
+    },
+    building25ACDE: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1be5ad39.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c2ae19f.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c388ee3.jpg"
+        ],
+        text: "25栋ACDE区（夯）：上床下桌，全新高层电梯公寓，四人间、干湿分离独卫、有阳台。"
+    },
+    building25B: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1bfb3817.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c001b3d.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c4049e6.jpg"
+        ],
+        text: "25栋B区（夯）：下床下桌，新宿舍楼，电梯房，标准四人间，有阳台，独卫。"
+    },
+    hanke: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b1c60c7d5.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c8c4c73.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1c9a5006.jpg"
+        ],
+        text: "汉科学苑（拉完了）：四人间上床下桌，独立卫浴，无阳台，在校外，离小吃街近。"
+    },
+    rencai: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b5e792c5f.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b1be094bd.jpg"
+        ],
+        text: "人才公寓（夯）：东区顶配宿舍，电梯四人间，阳台+独卫，在校外。"
+    },
+    xinfeng: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b5f3c0415.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5f649c97.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5f832005.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b5fad06f1.jpg"
+        ],
+        text: "新风学苑（人上人）：四人间、上床下桌、空调、独立卫生间、无阳台。老牌宿舍，整体均衡，临近小吃街，生活出行方便"
+    },
+    // 西校区更新完善后的介绍文本
+    west1_2: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b430bb7ea.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b43c20de9.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b43e635ec.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b44086a70.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b44452fda.jpg"
+        ],
+        text: "1-2号宿舍（拉完了）：四人间上床下桌，配备空调，无阳台，公共卫生间是主要短板。"
+    },
+    west3: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b446a3e47.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b44e80131.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b450a8bcd.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b4551a692.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b459305a4.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b45fec46e.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b462792fb.jpg"
+        ],
+        text: "3号宿舍（NPC）：配置和1-2号宿舍相近，四人间上床下桌、空调齐全，无阳台、公共卫浴；床架与收纳柜体品质优于1-2栋。"
+    },
+    west4_8: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b4688924e.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b46aa9136.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b473e1fb4.jpg"
+        ],
+        text: "4-6号宿舍（顶级）：五人间上床下桌，空调、独立卫浴齐全，无阳台；基础设施完备，储物收纳空间充足，唯一不足是居住人数较多。7-8号宿舍同配置，但收纳柜体规格普通。"
+    },
+    hebin: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b475d6da5.jpg",
+            "https://aass.de5.net//i/2026/07/17/6a59b47b19eef.jpg"
+        ],
+        text: "河滨公园1-2栋（人上人）：四人间上床下桌，空调、独立卫浴，无阳台；西区老牌宿舍，室内为水泥地面，视觉上容易显脏，整体条件中规中矩。"
+    },
+    lirentang: {
+        pic: [
+            "https://aass.de5.net//i/2026/07/17/6a59b47e225cc.jpg"
+        ],
+        text: "里仁堂1~4栋（夯）：四人间上床下桌，空调、独立卫浴+小阳台，设施齐全，本科与研究生共同入住，是西校区最好的宿舍。"
+    }
+};
+
+let lastOpenBox = null;
+function showLocal(dom,key){
+    const wrap = dom.nextElementSibling;
+    if(lastOpenBox === wrap){
+        wrap.style.display = "none";
+        lastOpenBox = null;
+        return;
+    }
+    if(lastOpenBox) lastOpenBox.style.display = "none";
+    const info = dormData[key];
+    let imgHtml = "";
+    info.pic.forEach(imgSrc => {
+        imgHtml += `<img src="${imgSrc}" alt="宿舍实拍" onclick="openBigImg('${imgSrc}')">`;
+    })
+    // 核心改动：先渲染文字desc，再渲染图片，文字在图片上方，同时给desc加下边距
+    wrap.innerHTML = `<div class="desc">${info.text}</div>${imgHtml}`;
+    wrap.style.display = "block";
+    lastOpenBox = wrap;
+}
+
+// ===================== 大图缩放拖拽核心逻辑 =====================
+const imgModal = document.getElementById("imgModal");
+const modalImg = document.getElementById("modalImg");
+
+let scale = 1;
+let posX = 0;
+let posY = 0;
+let isDrag = false;
+let longPressTimer = null;
+const LONG_PRESS_TIME = 300; //长按300ms判定
+let startX, startY;
+let originScale = 1;
+let touchDist = 0;
+
+function resetTransform(){
+    scale = 1;
+    posX = 0;
+    posY = 0;
+    updateTransform();
+}
+function updateTransform(){
+    modalImg.style.transform = `translate(calc(-50% + ${posX}px), calc(-50% + ${posY}px)) scale(${scale})`;
+}
+
+function openBigImg(src){
+    modalImg.src = src;
+    resetTransform();
+    imgModal.style.display = "block";
+}
+
+// 点击遮罩关闭
+imgModal.addEventListener("click", e=>{
+    if(e.target === imgModal){
+        imgModal.style.display = "none";
+    }
+})
+
+// PC双击缩放
+modalImg.addEventListener("dblclick", e=>{
+    e.stopPropagation();
+    scale = scale === 1 ? 2.5 : 1;
+    if(scale === 1){
+        posX = 0; posY = 0;
+    }
+    updateTransform();
+})
+
+// PC滚轮缩放
+modalImg.addEventListener("wheel", e=>{
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.12 : 0.12;
+    scale = Math.max(1, Math.min(5, scale + delta));
+    updateTransform();
+})
+
+// PC鼠标按下：启动长按计时器
+modalImg.addEventListener("mousedown", e=>{
+    if(scale === 1) return;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+    // 设置长按定时器
+    longPressTimer = setTimeout(()=>{
+        isDrag = true;
+        modalImg.style.cursor = "grabbing";
+    }, LONG_PRESS_TIME);
+})
+
+// 鼠标移动：只有isDrag生效才允许拖动
+document.addEventListener("mousemove", e=>{
+    if(!isDrag) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateTransform();
+})
+
+// 鼠标抬起，清除定时器，结束拖拽
+document.addEventListener("mouseup", ()=>{
+    clearTimeout(longPressTimer);
+    isDrag = false;
+    modalImg.style.cursor = "";
+});
+
+// 移动端触摸
+modalImg.addEventListener("touchstart", e=>{
+    if(e.touches.length === 1){
+        startX = e.touches[0].clientX - posX;
+        startY = e.touches[0].clientY - posY;
+    }else if(e.touches.length === 2){
+        touchDist = getTouchDistance(e.touches);
+        originScale = scale;
+    }
+})
+modalImg.addEventListener("touchmove", e=>{
+    e.preventDefault();
+    if(e.touches.length === 1){
+        if(scale > 1){
+            posX = e.touches[0].clientX - startX;
+            posY = e.touches[0].clientY - startY;
+            updateTransform();
+        }
+    }else if(e.touches.length === 2){
+        const dist = getTouchDistance(e.touches);
+        scale = originScale * (dist / touchDist);
+        scale = Math.max(1, Math.min(5, scale));
+        updateTransform();
+    }
+})
+
+function getTouchDistance(touches){
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx*dx + dy*dy);
+}
+</script>
+</body>
+</html>
